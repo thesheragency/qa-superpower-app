@@ -1,0 +1,413 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <Title>Freezo QA Defect Log</Title>
+  <Author>QA Antigravity</Author>
+  <Created>2026-03-14T19:40:00Z</Created>
+ </DocumentProperties>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Font ss:FontName="Inter" ss:Size="10"/>
+  </Style>
+  <Style ss:ID="Header">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+   <Font ss:FontName="Inter" ss:Size="11" ss:Bold="1" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#11163A" ss:Pattern="Solid"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E86C3A"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="HighPriority">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Font ss:FontName="Inter" ss:Size="10" ss:Bold="1" ss:Color="#CC0000"/>
+  </Style>
+  <Style ss:ID="MediumPriority">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Font ss:FontName="Inter" ss:Size="10" ss:Color="#E86C3A"/>
+  </Style>
+  <Style ss:ID="LowPriority">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Font ss:FontName="Inter" ss:Size="10" ss:Color="#666666"/>
+  </Style>
+  <Style ss:ID="StatusOpen">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Font ss:FontName="Inter" ss:Size="10" ss:Bold="1" ss:Color="#CC0000"/>
+   <Interior ss:Color="#FFEDED" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="StatusNeedsReview">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Font ss:FontName="Inter" ss:Size="10" ss:Bold="1" ss:Color="#E86C3A"/>
+   <Interior ss:Color="#FFF3E0" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="DataRow">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Font ss:FontName="Inter" ss:Size="10"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E0E0E0"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="Hyperlink">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Font ss:FontName="Inter" ss:Size="10" ss:Color="#1E90FF" ss:Underline="Single"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="QA Defect Log">
+  <Table ss:DefaultColumnWidth="120" ss:DefaultRowHeight="30">
+   <Column ss:Index="1" ss:Width="60"/>
+   <Column ss:Index="2" ss:Width="110"/>
+   <Column ss:Index="3" ss:Width="250"/>
+   <Column ss:Index="4" ss:Width="350"/>
+   <Column ss:Index="5" ss:Width="130"/>
+   <Column ss:Index="6" ss:Width="80"/>
+   <Column ss:Index="7" ss:Width="80"/>
+   <Column ss:Index="8" ss:Width="250"/>
+   <Column ss:Index="9" ss:Width="100"/>
+   <Column ss:Index="10" ss:Width="300"/>
+   <Column ss:Index="11" ss:Width="300"/>
+   <Row ss:StyleID="Header" ss:Height="35">
+    <Cell><Data ss:Type="String">Issue #</Data></Cell>
+    <Cell><Data ss:Type="String">Section</Data></Cell>
+    <Cell><Data ss:Type="String">Link</Data></Cell>
+    <Cell><Data ss:Type="String">Description</Data></Cell>
+    <Cell><Data ss:Type="String">Screenshot</Data></Cell>
+    <Cell><Data ss:Type="String">Priority</Data></Cell>
+    <Cell><Data ss:Type="String">Severity</Data></Cell>
+    <Cell><Data ss:Type="String">How to reproduce</Data></Cell>
+    <Cell><Data ss:Type="String">Status</Data></Cell>
+    <Cell><Data ss:Type="String">Designer Comments</Data></Cell>
+    <Cell><Data ss:Type="String">Dev Comments</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">001</Data></Cell>
+    <Cell><Data ss:Type="String">Global Nav</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/</Data></Cell>
+    <Cell><Data ss:Type="String">Dead core navigation links point to # in the Global Nav Menu. Map the navigation tree to the correct active pages or CMS routes.</Data></Cell>
+    <Cell><Data ss:Type="String">Screenshot needed</Data></Cell>
+    <Cell ss:StyleID="HighPriority"><Data ss:Type="String">High</Data></Cell>
+    <Cell><Data ss:Type="String">Major</Data></Cell>
+    <Cell><Data ss:Type="String">Open global menu and click "Lab Results", "Chill Club", etc.</Data></Cell>
+    <Cell ss:StyleID="StatusOpen"><Data ss:Type="String">Open</Data></Cell>
+    <Cell><Data ss:Type="String">Using dead links (#) breaks user trust and prevents them from exploring core site offerings. Creates high friction at the start of the journey.</Data></Cell>
+    <Cell><Data ss:Type="String">Likely a CMS navigation menu configuration issue or hardcoded placeholder links in the header.liquid section. Update the menu mapping natively in Shopify Admin.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">002</Data></Cell>
+    <Cell><Data ss:Type="String">Global Nav</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/</Data></Cell>
+    <Cell><Data ss:Type="String">Join Chill Club button routes to the contact page instead of the loyalty route in the Global Nav. Update button target to /chillclub.</Data></Cell>
+    <Cell><Data ss:Type="String">Screenshot needed</Data></Cell>
+    <Cell ss:StyleID="HighPriority"><Data ss:Type="String">High</Data></Cell>
+    <Cell><Data ss:Type="String">Major</Data></Cell>
+    <Cell><Data ss:Type="String">Click "Join Chill Club" in the header.</Data></Cell>
+    <Cell ss:StyleID="StatusOpen"><Data ss:Type="String">Open</Data></Cell>
+    <Cell><Data ss:Type="String">Violates expected loyalty membership flow; users clicking to join a club should not land on a generic contact form.</Data></Cell>
+    <Cell><Data ss:Type="String">Check header.liquid or navigation settings. If hardcoded, update href. If CMS-driven, fix the assigned link list setting.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">003</Data></Cell>
+    <Cell><Data ss:Type="String">Template/Page</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/chillclub</Data></Cell>
+    <Cell><Data ss:Type="String">The required /chillclub route returns a 404 Page Not Found globally. Create and publish the Chill Club page at the specified route.</Data></Cell>
+    <Cell><Data ss:Type="String">Screenshot needed</Data></Cell>
+    <Cell ss:StyleID="HighPriority"><Data ss:Type="String">High</Data></Cell>
+    <Cell><Data ss:Type="String">Major</Data></Cell>
+    <Cell><Data ss:Type="String">Navigate directly to the /chillclub URL.</Data></Cell>
+    <Cell ss:StyleID="StatusOpen"><Data ss:Type="String">Open</Data></Cell>
+    <Cell><Data ss:Type="String">Critical breakage in the user journey for loyalty program onboarding. Dead ends erode trust immediately.</Data></Cell>
+    <Cell><Data ss:Type="String">Route does not exist or page is unpublished in Shopify Admin. Verify page handle specifically matches /chillclub.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">004</Data></Cell>
+    <Cell><Data ss:Type="String">Global Anim</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/</Data></Cell>
+    <Cell><Data ss:Type="String">Missing required fade-in from bottom entrance animations for standard modules. Implement intersection observer or GSAP fade-in behavior globally per animation spec.</Data></Cell>
+    <Cell><Data ss:Type="String">Screenshot needed</Data></Cell>
+    <Cell ss:StyleID="MediumPriority"><Data ss:Type="String">Medium</Data></Cell>
+    <Cell><Data ss:Type="String">Minor</Data></Cell>
+    <Cell><Data ss:Type="String">Scroll down the homepage and observe section entrances.</Data></Cell>
+    <Cell ss:StyleID="StatusOpen"><Data ss:Type="String">Open</Data></Cell>
+    <Cell><Data ss:Type="String">Static loading reduces the premium feel specified in the original high-fidelity design.</Data></Cell>
+    <Cell><Data ss:Type="String">Missing CSS keyframes or GSAP/Framer Motion implementation globally. Check the Design to Developer Handoff Guide script integrations.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">005</Data></Cell>
+    <Cell><Data ss:Type="String">Global UI</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/</Data></Cell>
+    <Cell><Data ss:Type="String">Primary CTAs (like "Start Shopping") use a solid black/dark brown background instead of the specified orange gradient. Refactor global button.primary CSS to include the linear-gradient token outline in the Style Guide.</Data></Cell>
+    <Cell><Data ss:Type="String">menu_check...png</Data></Cell>
+    <Cell ss:StyleID="HighPriority"><Data ss:Type="String">High</Data></Cell>
+    <Cell><Data ss:Type="String">Minor</Data></Cell>
+    <Cell><Data ss:Type="String">View the header or cart drawer buttons.</Data></Cell>
+    <Cell ss:StyleID="StatusOpen"><Data ss:Type="String">Open</Data></Cell>
+    <Cell><Data ss:Type="String">The flat black CTA completely loses the brand's vibrant identity and creates a heavy, generic feel overriding the provided custom styleguide.</Data></Cell>
+    <Cell><Data ss:Type="String">The linear gradient needs to be applied to the background property of the primary button class in the base CSS file.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">006</Data></Cell>
+    <Cell><Data ss:Type="String">Global Nav</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/</Data></Cell>
+    <Cell><Data ss:Type="String">The header background color is white instead of the dark navy (#11163A approx) shown in the reference design. Update header styling to match brand colors.</Data></Cell>
+    <Cell><Data ss:Type="String">menu_check...png</Data></Cell>
+    <Cell ss:StyleID="MediumPriority"><Data ss:Type="String">Medium</Data></Cell>
+    <Cell><Data ss:Type="String">Major</Data></Cell>
+    <Cell><Data ss:Type="String">View any page header.</Data></Cell>
+    <Cell ss:StyleID="StatusOpen"><Data ss:Type="String">Open</Data></Cell>
+    <Cell><Data ss:Type="String">White headers break the dark-mode aesthetic central to the brand's design system and make the logo lack pop.</Data></Cell>
+    <Cell><Data ss:Type="String">Adjust the color scheme setting for the header group in the Shopify Theme Editor.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">007</Data></Cell>
+    <Cell><Data ss:Type="String">Menu Drawer</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/</Data></Cell>
+    <Cell><Data ss:Type="String">Sidebar navigation links ("Lab Results", etc.) are rendering dark text on a dark blue background, violating WCAG contrast ratios. Change the link color to #FFFFFF when inside the dark drawer panel.</Data></Cell>
+    <Cell><Data ss:Type="String">tablet_menu...png</Data></Cell>
+    <Cell ss:StyleID="HighPriority"><Data ss:Type="String">High</Data></Cell>
+    <Cell><Data ss:Type="String">Major</Data></Cell>
+    <Cell><Data ss:Type="String">Open the left-side Menu Drawer on any viewport.</Data></Cell>
+    <Cell ss:StyleID="StatusOpen"><Data ss:Type="String">Open</Data></Cell>
+    <Cell><Data ss:Type="String">The links are functionally invisible. This is a severe accessibility and usability failure that prevents basic site navigation.</Data></Cell>
+    <Cell><Data ss:Type="String">Ensure the link color CSS variable inherits the inverse/light text color token when resting inside a dark container block.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">008</Data></Cell>
+    <Cell><Data ss:Type="String">Menu Drawer</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/</Data></Cell>
+    <Cell><Data ss:Type="String">Menu drawer and Catalog list items are populated with placeholder content ("Diamond Coated Flower X"). Map dynamic text attributes to actual product data.</Data></Cell>
+    <Cell><Data ss:Type="String">menu_check...png</Data></Cell>
+    <Cell ss:StyleID="MediumPriority"><Data ss:Type="String">Medium</Data></Cell>
+    <Cell><Data ss:Type="String">Major</Data></Cell>
+    <Cell><Data ss:Type="String">Open the menu drawer and observe the right-side product grid.</Data></Cell>
+    <Cell ss:StyleID="StatusOpen"><Data ss:Type="String">Open</Data></Cell>
+    <Cell><Data ss:Type="String">Placeholder text mixed with an otherwise functioning UI makes the site appear unfinished or broken.</Data></Cell>
+    <Cell><Data ss:Type="String">The product loop is likely outputting hardcoded string fallbacks instead of product.title.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">009</Data></Cell>
+    <Cell><Data ss:Type="String">Homepage Hero</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/</Data></Cell>
+    <Cell><Data ss:Type="String">Missing requested "floating rock" parallax/bobbing animations on absolute-positioned imagery. Apply repeating float keyframes to hero ornamental graphics.</Data></Cell>
+    <Cell><Data ss:Type="String">Screenshot needed</Data></Cell>
+    <Cell ss:StyleID="MediumPriority"><Data ss:Type="String">Medium</Data></Cell>
+    <Cell><Data ss:Type="String">Minor</Data></Cell>
+    <Cell><Data ss:Type="String">Observe homepage hero floating elements.</Data></Cell>
+    <Cell ss:StyleID="StatusNeedsReview"><Data ss:Type="String">Needs Review</Data></Cell>
+    <Cell><Data ss:Type="String">Lack of micro-animations reduces engagement and contradicts the explicit instructions in the Handoff Document.</Data></Cell>
+    <Cell><Data ss:Type="String">Add a @keyframes float { 0% {transform: translateY(0)} 50% {transform: translateY(-10px)} 100% {transform: translateY(0)} } to targeted elements.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">010</Data></Cell>
+    <Cell><Data ss:Type="String">Homepage Hero</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/</Data></Cell>
+    <Cell><Data ss:Type="String">Hero background badges are duplicated and missing the Legal Guarantee visual on the Homepage. Remove the duplicate badge and implement missing graphic.</Data></Cell>
+    <Cell><Data ss:Type="String">Screenshot needed</Data></Cell>
+    <Cell ss:StyleID="MediumPriority"><Data ss:Type="String">Medium</Data></Cell>
+    <Cell><Data ss:Type="String">Minor</Data></Cell>
+    <Cell><Data ss:Type="String">View hero background badges.</Data></Cell>
+    <Cell ss:StyleID="StatusNeedsReview"><Data ss:Type="String">Needs Review</Data></Cell>
+    <Cell><Data ss:Type="String">Visual clutter and missing trust signal affects initial brand credibility on the landing view.</Data></Cell>
+    <Cell><Data ss:Type="String">Looks like a repeated section block. Check Shopify section blocks and conditionally render correct SVGs.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">011</Data></Cell>
+    <Cell><Data ss:Type="String">Homepage</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/</Data></Cell>
+    <Cell><Data ss:Type="String">The Homepage metrics bar displays incorrect placeholder statistics ("17% Satisfaction"). Update the CMS settings to display the correct numbers.</Data></Cell>
+    <Cell><Data ss:Type="String">Screenshot needed</Data></Cell>
+    <Cell ss:StyleID="HighPriority"><Data ss:Type="String">High</Data></Cell>
+    <Cell><Data ss:Type="String">Major</Data></Cell>
+    <Cell><Data ss:Type="String">View banner directly below the Hero section.</Data></Cell>
+    <Cell ss:StyleID="StatusNeedsReview"><Data ss:Type="String">Needs Review</Data></Cell>
+    <Cell><Data ss:Type="String">Incorrect metrics actively harm brand credibility and conversion rates.</Data></Cell>
+    <Cell><Data ss:Type="String">Schema default values were left in the code. Update via Theme Editor with correct content.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">012</Data></Cell>
+    <Cell><Data ss:Type="String">Catalog</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/collections/all</Data></Cell>
+    <Cell><Data ss:Type="String">Live catalog background is white instead of the dark blue aesthetic shown in the List of products.png reference. Update section background color mappings.</Data></Cell>
+    <Cell><Data ss:Type="String">tablet_catalog...png</Data></Cell>
+    <Cell ss:StyleID="MediumPriority"><Data ss:Type="String">Medium</Data></Cell>
+    <Cell><Data ss:Type="String">Major</Data></Cell>
+    <Cell><Data ss:Type="String">View the catalog grid page.</Data></Cell>
+    <Cell ss:StyleID="StatusOpen"><Data ss:Type="String">Open</Data></Cell>
+    <Cell><Data ss:Type="String">Breaks the visual continuity. A dark theme was specified but a light theme was developed for the main content area.</Data></Cell>
+    <Cell><Data ss:Type="String">Update the section color scheme settings in the JSON template.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">013</Data></Cell>
+    <Cell><Data ss:Type="String">Catalog</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/collections/all</Data></Cell>
+    <Cell><Data ss:Type="String">Catalog filters use unstyled default browser checkboxes in the Collection Sidebar. Implement the custom toggle styles defined in the Figma system.</Data></Cell>
+    <Cell><Data ss:Type="String">Screenshot needed</Data></Cell>
+    <Cell ss:StyleID="MediumPriority"><Data ss:Type="String">Medium</Data></Cell>
+    <Cell><Data ss:Type="String">Minor</Data></Cell>
+    <Cell><Data ss:Type="String">View left sidebar filters on /collections/all.</Data></Cell>
+    <Cell ss:StyleID="StatusOpen"><Data ss:Type="String">Open</Data></Cell>
+    <Cell><Data ss:Type="String">Default browser UI looks unfinished, dated, and breaks the bespoke aesthetic.</Data></Cell>
+    <Cell><Data ss:Type="String">Missing custom CSS appearance overrides. Add pseudo-element styling for custom states.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">014</Data></Cell>
+    <Cell><Data ss:Type="String">Catalog</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/collections/all</Data></Cell>
+    <Cell><Data ss:Type="String">The homepage hero section is unintentionally duplicated at the top of the Catalog Page. Remove the homepage hero from the standard collection template.</Data></Cell>
+    <Cell><Data ss:Type="String">Screenshot needed</Data></Cell>
+    <Cell ss:StyleID="HighPriority"><Data ss:Type="String">High</Data></Cell>
+    <Cell><Data ss:Type="String">Major</Data></Cell>
+    <Cell><Data ss:Type="String">Load /collections/all.</Data></Cell>
+    <Cell ss:StyleID="StatusOpen"><Data ss:Type="String">Open</Data></Cell>
+    <Cell><Data ss:Type="String">Forces users to scroll unnecessarily past a massive hero graphic just to reach the primary shopping content.</Data></Cell>
+    <Cell><Data ss:Type="String">The index.json hero section was likely copied over to collection.json. Separate the JSON templates.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">015</Data></Cell>
+    <Cell><Data ss:Type="String">Catalog</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/collections/all?page=2</Data></Cell>
+    <Cell><Data ss:Type="String">Navigating to page 2 of the catalog results in a "No products found" trap. Fix the pagination loop or correct the mathematical total page count.</Data></Cell>
+    <Cell><Data ss:Type="String">Screenshot needed</Data></Cell>
+    <Cell ss:StyleID="HighPriority"><Data ss:Type="String">High</Data></Cell>
+    <Cell><Data ss:Type="String">Major</Data></Cell>
+    <Cell><Data ss:Type="String">Click pagination 2.</Data></Cell>
+    <Cell ss:StyleID="StatusNeedsReview"><Data ss:Type="String">Needs Review</Data></Cell>
+    <Cell><Data ss:Type="String">Dead-end pagination creates severe UX friction.</Data></Cell>
+    <Cell><Data ss:Type="String">Shopify paginate tag might be using the wrong product limit compared to the actual collection size.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">016</Data></Cell>
+    <Cell><Data ss:Type="String">PDP</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/products/*</Data></Cell>
+    <Cell><Data ss:Type="String">The orange Category tag is missing above the main H1 crop on Product Details Pages. Inject the product category/type tag using defined token styles.</Data></Cell>
+    <Cell><Data ss:Type="String">tablet_product...png</Data></Cell>
+    <Cell ss:StyleID="LowPriority"><Data ss:Type="String">Low</Data></Cell>
+    <Cell><Data ss:Type="String">Low</Data></Cell>
+    <Cell><Data ss:Type="String">View any Product Detail Page.</Data></Cell>
+    <Cell ss:StyleID="StatusOpen"><Data ss:Type="String">Open</Data></Cell>
+    <Cell><Data ss:Type="String">Weakens the page hierarchy and removes a context clue for shoppers.</Data></Cell>
+    <Cell><Data ss:Type="String">The product.type snippet is missing from the product-template.liquid structure.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">017</Data></Cell>
+    <Cell><Data ss:Type="String">PDP</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/products/*</Data></Cell>
+    <Cell><Data ss:Type="String">Product variant selectors (Weight, Strain) are not rendering on Product Details Pages. Enable variant selection UI.</Data></Cell>
+    <Cell><Data ss:Type="String">tablet_product...png</Data></Cell>
+    <Cell ss:StyleID="HighPriority"><Data ss:Type="String">High</Data></Cell>
+    <Cell><Data ss:Type="String">Major</Data></Cell>
+    <Cell><Data ss:Type="String">View PDP for products with multiple variants.</Data></Cell>
+    <Cell ss:StyleID="StatusNeedsReview"><Data ss:Type="String">Needs Review</Data></Cell>
+    <Cell><Data ss:Type="String">Critical blocker for purchasing flow; users cannot select what specific iteration of the product they are buying.</Data></Cell>
+    <Cell><Data ss:Type="String">The variant loop in the product form is missing or breaking silently.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">018</Data></Cell>
+    <Cell><Data ss:Type="String">PDP</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/products/*</Data></Cell>
+    <Cell><Data ss:Type="String">Sticky Add-to-Cart bar exists on the live page but not in the reference designs. Confirm if this is an approved deviation; if not, remove the sticky bar.</Data></Cell>
+    <Cell><Data ss:Type="String">tablet_product...png</Data></Cell>
+    <Cell ss:StyleID="LowPriority"><Data ss:Type="String">Low</Data></Cell>
+    <Cell><Data ss:Type="String">Minor</Data></Cell>
+    <Cell><Data ss:Type="String">Scroll down a Product Detail Page.</Data></Cell>
+    <Cell ss:StyleID="StatusNeedsReview"><Data ss:Type="String">Needs Review</Data></Cell>
+    <Cell><Data ss:Type="String">Contradicts design specifications.</Data></Cell>
+    <Cell><Data ss:Type="String">This might be a default theme feature enabled by mistake. A simple toggle in the Shopify Theme Editor should resolve it.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">019</Data></Cell>
+    <Cell><Data ss:Type="String">Cart UI / PDP</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/products/*</Data></Cell>
+    <Cell><Data ss:Type="String">Clicking "Add to Cart" successfully adds the item but fails to open the Cart Drawer on Product Details Pages. Trigger the cart drawer open event upon AJAX cart submission.</Data></Cell>
+    <Cell><Data ss:Type="String">Screenshot needed</Data></Cell>
+    <Cell ss:StyleID="HighPriority"><Data ss:Type="String">High</Data></Cell>
+    <Cell><Data ss:Type="String">Major</Data></Cell>
+    <Cell><Data ss:Type="String">Click "Add To Cart" on any PDP.</Data></Cell>
+    <Cell ss:StyleID="StatusOpen"><Data ss:Type="String">Open</Data></Cell>
+    <Cell><Data ss:Type="String">Broken user flow. Users don't receive clear confirmation of the add action.</Data></Cell>
+    <Cell><Data ss:Type="String">The AJAX API success callback needs to dispatch the event that toggles the is-active state of the drawer.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">020</Data></Cell>
+    <Cell><Data ss:Type="String">Global / Cart UI</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/</Data></Cell>
+    <Cell><Data ss:Type="String">The global sticky header overlaps the opened Cart Drawer overlay when scrolling. Increase the z-index of the Cart Drawer to sit above all global site elements.</Data></Cell>
+    <Cell><Data ss:Type="String">Screenshot needed</Data></Cell>
+    <Cell ss:StyleID="MediumPriority"><Data ss:Type="String">Medium</Data></Cell>
+    <Cell><Data ss:Type="String">Minor</Data></Cell>
+    <Cell><Data ss:Type="String">Open cart drawer and scroll the page slightly.</Data></Cell>
+    <Cell ss:StyleID="StatusOpen"><Data ss:Type="String">Open</Data></Cell>
+    <Cell><Data ss:Type="String">Overlapping depth layers look broken and confuse the interaction model.</Data></Cell>
+    <Cell><Data ss:Type="String">Set the Cart Drawer container to a higher z-index (e.g., 9999) than the sticky header.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">021</Data></Cell>
+    <Cell><Data ss:Type="String">Global / Animation</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/</Data></Cell>
+    <Cell><Data ss:Type="String">Small slide-in animations based on left/right screen position are missing from child elements. Implement directional scroll entrances.</Data></Cell>
+    <Cell><Data ss:Type="String">Screenshot needed</Data></Cell>
+    <Cell ss:StyleID="MediumPriority"><Data ss:Type="String">Medium</Data></Cell>
+    <Cell><Data ss:Type="String">Minor</Data></Cell>
+    <Cell><Data ss:Type="String">Scroll the page and watch element entrances.</Data></Cell>
+    <Cell ss:StyleID="StatusNeedsReview"><Data ss:Type="String">Needs Review</Data></Cell>
+    <Cell><Data ss:Type="String">Missed opportunity for dynamic interaction as requested by the Handoff Guide.</Data></Cell>
+    <Cell><Data ss:Type="String">Add data-aos="fade-right" (or similar intersection observer attributes) to the specific DOM nodes.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">022</Data></Cell>
+    <Cell><Data ss:Type="String">Global / Responsive</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/</Data></Cell>
+    <Cell><Data ss:Type="String">Unconstrained max-widths on ultra-wide screens (3200px+) cause the main grid layout content to stretch awkwardly compared to the left-anchored menu list. Apply a global max-width wrapper.</Data></Cell>
+    <Cell><Data ss:Type="String">large_screen...png</Data></Cell>
+    <Cell ss:StyleID="MediumPriority"><Data ss:Type="String">Medium</Data></Cell>
+    <Cell><Data ss:Type="String">Major</Data></Cell>
+    <Cell><Data ss:Type="String">Resize viewport to 3200px.</Data></Cell>
+    <Cell ss:StyleID="StatusOpen"><Data ss:Type="String">Open</Data></Cell>
+    <Cell><Data ss:Type="String">Visual proportions break completely on wide monitors, causing the site to feel disorganized and spaced improperly.</Data></Cell>
+    <Cell><Data ss:Type="String">Add a max-width: 1600px; margin: 0 auto; utility class to the primary page-width containers.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">023</Data></Cell>
+    <Cell><Data ss:Type="String">Mobile Responsive</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/</Data></Cell>
+    <Cell><Data ss:Type="String">Unconstrained viewport widths push content past the right edge, breaking horizontal scroll on Mobile devices (375px). Apply overflow-x: hidden.</Data></Cell>
+    <Cell><Data ss:Type="String">Screenshot needed</Data></Cell>
+    <Cell ss:StyleID="HighPriority"><Data ss:Type="String">High</Data></Cell>
+    <Cell><Data ss:Type="String">Major</Data></Cell>
+    <Cell><Data ss:Type="String">Resize window to 375px width (Mobile).</Data></Cell>
+    <Cell ss:StyleID="StatusOpen"><Data ss:Type="String">Open</Data></Cell>
+    <Cell><Data ss:Type="String">Horizontal scrolling on mobile is a severe accessibility and usability failure.</Data></Cell>
+    <Cell><Data ss:Type="String">Likely a fixed-width element or padding/margin pushing beyond 100vw.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">024</Data></Cell>
+    <Cell><Data ss:Type="String">Mobile Nav</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/</Data></Cell>
+    <Cell><Data ss:Type="String">Header elements (logo, menu, button) overlap each other on narrow Mobile screens. Refactor flexbox spacing and hide non-essential CTAs on mobile.</Data></Cell>
+    <Cell><Data ss:Type="String">Screenshot needed</Data></Cell>
+    <Cell ss:StyleID="HighPriority"><Data ss:Type="String">High</Data></Cell>
+    <Cell><Data ss:Type="String">Major</Data></Cell>
+    <Cell><Data ss:Type="String">Resize window to 375px width (Mobile).</Data></Cell>
+    <Cell ss:StyleID="StatusOpen"><Data ss:Type="String">Open</Data></Cell>
+    <Cell><Data ss:Type="String">A graphically broken header makes basic navigation impossible.</Data></Cell>
+    <Cell><Data ss:Type="String">Flex container needs flex-wrap: nowrap with justify-content: space-between, and specific elements.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="DataRow" ss:Height="60">
+    <Cell><Data ss:Type="String">025</Data></Cell>
+    <Cell><Data ss:Type="String">Global Footer</Data></Cell>
+    <Cell ss:StyleID="Hyperlink"><Data ss:Type="String">https://freezo-1652.myshopify.com/</Data></Cell>
+    <Cell><Data ss:Type="String">Footer links point to dead # destinations in the Global Footer. Map footer link blocks to real Shopify navigation lists.</Data></Cell>
+    <Cell><Data ss:Type="String">Screenshot needed</Data></Cell>
+    <Cell ss:StyleID="HighPriority"><Data ss:Type="String">High</Data></Cell>
+    <Cell><Data ss:Type="String">Major</Data></Cell>
+    <Cell><Data ss:Type="String">Look at bottom Footer column links and click them.</Data></Cell>
+    <Cell ss:StyleID="StatusOpen"><Data ss:Type="String">Open</Data></Cell>
+    <Cell><Data ss:Type="String">Dead links in the footer prevent deep exploration and trap users.</Data></Cell>
+    <Cell><Data ss:Type="String">The footer blocks are likely using placeholder HTML anchors instead of looping through a selected linklist.</Data></Cell>
+   </Row>
+  </Table>
+ </Worksheet>
+</Workbook>

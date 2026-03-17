@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Superpower — Automated Quality Assurance</title>
+    <meta name="description" content="Enter a URL or upload your QA matrix. Get instant, comprehensive quality assurance insights.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./src/index.css">
+    <link rel="stylesheet" href="./src/dashboard.css">
+    
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+    <style>
+        /* ===== HERO ENTRANCE ANIMATION ===== */
+        @keyframes heroReveal {
+            0%   { opacity: 0; transform: translateY(32px); filter: blur(12px); }
+            60%  { filter: blur(0px); }
+            100% { opacity: 1; transform: translateY(0);   filter: blur(0px); }
+        }
+
+        @keyframes heroLineReveal {
+            0%   { opacity: 0; transform: translateY(20px) scaleY(0.96); }
+            100% { opacity: 1; transform: translateY(0)   scaleY(1); }
+        }
+
+        .hero-content > * {
+            opacity: 0;
+            animation: heroReveal 0.9s var(--ease-out) forwards;
+        }
+
+        .hero-content > *:nth-child(1) { animation-delay: 0.05s; }
+        .hero-content > *:nth-child(2) { animation-delay: 0.15s; animation-name: heroLineReveal; animation-duration: 0.8s; }
+        .hero-content > *:nth-child(3) { animation-delay: 0.28s; }
+        .hero-content > *:nth-child(4) { animation-delay: 0.38s; }
+        .hero-content > *:nth-child(5) { animation-delay: 0.48s; }
+        .hero-content > *:nth-child(6) { animation-delay: 0.58s; }
+        .hero-content > *:nth-child(7) { animation-delay: 0.66s; }
+
+        /* ===== HERO SECTION — Sher Agency inspired ===== */
+        .hero-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--accent-blue);
+            font-weight: 700;
+            margin-bottom: 1.75rem;
+        }
+
+        .hero-title {
+            font-size: 3.75rem;
+            font-weight: 300;
+            letter-spacing: -0.04em;
+            margin-bottom: 1.25rem;
+            color: var(--text-primary);
+            line-height: 1.05;
+        }
+
+        .hero-title .highlight {
+            font-weight: 800;
+        }
+
+        .hero-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 3.5rem;
+            max-width: 440px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* URL Input — Sher pill-style */
+        .url-input-container {
+            display: flex;
+            align-items: stretch;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-pill);
+            overflow: hidden;
+            transition: all var(--duration-normal) var(--ease-smooth);
+            box-shadow: var(--shadow-float);
+        }
+
+        .url-input-container:focus-within {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 1px var(--border-focus), var(--shadow-glow-blue);
+        }
+
+        .url-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 1.1rem 1.75rem;
+            font-size: 0.95rem;
+            outline: none;
+            color: var(--text-primary);
+        }
+
+        .url-input::placeholder {
+            color: var(--text-subtle);
+        }
+
+        .url-submit-btn {
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            padding: 0 2rem;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.15em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            border: none;
+            border-radius: var(--radius-pill);
+            margin: 0.35rem;
+            transition: all 0.2s var(--ease-out);
+            white-space: nowrap;
+        }
+
+        .url-submit-btn:hover {
+            background: var(--accent-blue);
+            color: #000;
+            transform: scale(1.02);
+        }
+
+        /* Divider */
+        .or-divider {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin: 2.75rem 0;
+        }
+
+        .or-divider-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--border-subtle), transparent);
+        }
+
+        .or-divider-text {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.35em;
+            color: var(--text-subtle);
+            font-weight: 700;
+        }
+
+        /* CSV Upload Card — Distinct, modern */
+        .upload-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px dashed var(--border-medium);
+            border-radius: var(--radius-xl);
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--duration-normal) var(--ease-out);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-card:hover {
+            border-color: var(--accent-blue);
+            background: rgba(0, 194, 255, 0.02);
+            box-shadow: var(--shadow-glow-blue);
+            transform: translateY(-2px);
+        }
+
+        .upload-card.dragging {
+            border-color: var(--accent-blue);
+            background: rgba(0, 194, 255, 0.05);
+            box-shadow: 0 0 80px rgba(0, 194, 255, 0.15);
+            transform: scale(1.02);
+        }
+
+        .upload-icon-wrapper {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: radial-gradient(circle at center, rgba(0, 194, 255, 0.15) 0%, rgba(0, 194, 255, 0.02) 100%);
+            border: 1px solid rgba(0, 194, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 0 20px rgba(0, 194, 255, 0.1), inset 0 0 10px rgba(0, 194, 255, 0.05);
+            transition: all var(--duration-normal) var(--ease-out);
+            backdrop-filter: blur(4px);
+        }
+
+        .upload-card:hover .upload-icon-wrapper {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(0, 194, 255, 0.2), inset 0 0 15px rgba(0, 194, 255, 0.1);
+            border-color: rgba(0, 194, 255, 0.5);
+        }
+
+        .upload-icon-wrapper .lucide {
+            color: var(--accent-blue);
+        }
+
+        .upload-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+        }
+
+        .upload-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-subtle);
+        }
+
+        .upload-formats {
+            display: inline-flex;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .format-tag {
+            padding: 0.2rem 0.6rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            background: rgba(255,255,255,0.04);
+            color: var(--text-muted);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .file-error {
+            color: var(--status-critical);
+            margin-top: 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        /* Footer */
+        .hero-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+            font-size: 0.6rem;
+            letter-spacing: 0.3em;
+            color: var(--text-subtle);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .hero-footer .lucide { 
+            color: var(--accent-emerald); 
+            width: 12px;
+            height: 12px;
+        }
+
+        /* Lucide icon defaults */
+        .lucide { stroke-width: 2; }
+
+        /* ===== LOADING TRACKER ===== */
+        .loading-overlay {
+            background: var(--bg-card);
+            border: 1px solid var(--border-medium);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem 3rem;
+            max-width: 480px;
+            width: 100%;
+            text-align: left;
+            box-shadow: var(--shadow-float), 0 0 80px rgba(0, 194, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loading-overlay::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+            animation: scanLine 2s linear infinite;
+        }
+
+        @keyframes scanLine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .loading-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .loading-title {
+            font-size: 1.6rem;
+            font-weight: 300;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .loading-title strong {
+            font-weight: 700;
+        }
+
+        .loading-estimate {
+            font-size: 0.8rem;
+            color: var(--text-subtle);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .loading-estimate .lucide {
+            color: var(--status-in-progress);
+        }
+
+        .step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            opacity: 0.4;
+            transition: all 0.4s var(--ease-out);
+        }
+
+        .step-item.active { opacity: 1; transform: translateX(4px); }
+        .step-item.completed { opacity: 0.8; }
+        .step-item.error { opacity: 1; }
+
+        .step-icon-box {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-medium);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            margin-top: 0.15rem;
+        }
+
+        .step-item.active .step-icon-box {
+            border-color: var(--accent-blue);
+            background: rgba(0, 194, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 194, 255, 0.2);
+            color: var(--accent-blue);
+        }
+
+        .step-item.completed .step-icon-box {
+            border-color: var(--status-fixed);
+            background: rgba(22, 163, 74, 0.1);
+            color: var(--status-fixed);
+        }
+
+        .step-item.error .step-icon-box {
+            border-color: var(--status-critical);
+            background: rgba(220, 38, 38, 0.1);
+            color: var(--status-critical);
+        }
+
+        .step-text-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .step-text {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .step-error-msg {
+            color: var(--status-critical);
+            font-size: 0.8rem;
+            margin-top: 0.35rem;
+            line-height: 1.4;
+            background: rgba(220, 38, 38, 0.05);
+            padding: 0.5rem;
+            border-radius: var(--radius-sm);
+            border-left: 2px solid var(--status-critical);
+        }
+
+        .btn-retry {
+            margin-top: 2.5rem;
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--border-medium);
+            color: var(--text-primary);
+            padding: 0.9rem;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.2s var(--ease-out);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-retry:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--text-primary);
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .spinner { animation: spin 2s linear infinite; }
+    </style>
+</head>
+<body>
+    <!-- Accessibility: Skip navigation link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useMemo } = React;
+
+        const Icon = ({ name, className, size }) => {
+            const style = size ? { width: `${size}px`, height: `${size}px` } : {};
+            return <i data-lucide={name} className={className} style={style}></i>;
+        };
+
+        // ============================================================
+        // FREEZO TEST DATA — Mirrors [Freezo] QA Checklist.xlsx
+        // Fields: Page | Screenshot | Describe the problem | Manager notes | Status | Developer notes
+        // ============================================================
+        const FREEZO_TEST_DATA = {
+            summary: [
+                { page: "Homepage", startingBugs: 57, bugsToFix: 20, fixesToReview: 15 },
+                { page: "List of Products", startingBugs: 16, bugsToFix: 16, fixesToReview: 0 },
+                { page: "Product Page", startingBugs: 17, bugsToFix: 17, fixesToReview: 0 },
+                { page: "Contact Us", startingBugs: 1, bugsToFix: 1, fixesToReview: 0 },
+                { page: "Join the Chill Club", startingBugs: 1, bugsToFix: 1, fixesToReview: 0 },
+                { page: "Shipping and Payment", startingBugs: 8, bugsToFix: 8, fixesToReview: 0 },
+                { page: "Chill Club", startingBugs: 2, bugsToFix: 2, fixesToReview: 0 },
+                { page: "Lab Results", startingBugs: 6, bugsToFix: 6, fixesToReview: 0 },
+                { page: "Wholesale B2B", startingBugs: 7, bugsToFix: 7, fixesToReview: 0 },
+                { page: "FAQs", startingBugs: 4, bugsToFix: 4, fixesToReview: 0 },
+                { page: "Learning Hub", startingBugs: 6, bugsToFix: 6, fixesToReview: 0 },
+                { page: "Blogs", startingBugs: 6, bugsToFix: 6, fixesToReview: 0 },
+                { page: "Open Blog", startingBugs: 1, bugsToFix: 1, fixesToReview: 0 },
+                { page: "Thank You", startingBugs: 5, bugsToFix: 5, fixesToReview: 0 }
+            ],
+            status: { minor: 30, major: 21, critical: 0, total: 51 },
+            // Designer QA — matches exact Excel columns:
+            // Page | Screenshot | Describe the problem | Manager notes | Status | Developer notes
+            designerQA: [
+                { id: "FRZ-01", page: "Homepage", screenshot: "", problem: "Hero banner image not optimized for mobile viewport. Image crops incorrectly below 768px breakpoint.", managerNotes: "Priority fix — first thing users see.", status: "Needs to Be Fixed", devNotes: "" },
+                { id: "FRZ-02", page: "Homepage", screenshot: "", problem: "Navigation dropdown z-index conflict with hero video overlay. Menu renders behind video on scroll.", managerNotes: "", status: "Needs to Be Fixed", devNotes: "Need to audit z-index scale across all components." },
+                { id: "FRZ-03", page: "Homepage", screenshot: "", problem: "CTA button font weight does not match Figma spec. Expected: 600, Actual: 400.", managerNotes: "Check all button instances across pages.", status: "Needs to Be Fixed", devNotes: "" },
+                { id: "FRZ-04", page: "Homepage", screenshot: "", problem: "Footer social media icons are raster (PNG) instead of SVG. They appear blurry on retina displays.", managerNotes: "All icons should be SVG.", status: "Needs to Be Fixed", devNotes: "" },
+                { id: "FRZ-05", page: "Homepage", screenshot: "", problem: "Announcement bar text truncates on mobile without ellipsis. Content overflows container.", managerNotes: "", status: "Needs to Be Fixed", devNotes: "" },
+                { id: "FRZ-06", page: "List of Products", screenshot: "", problem: "Product grid doesn't maintain consistent card heights when titles wrap to two lines.", managerNotes: "Use min-height or flexbox stretch.", status: "Needs to Be Fixed", devNotes: "" },
+                { id: "FRZ-07", page: "List of Products", screenshot: "", problem: "Filter sidebar collapses unexpectedly on tablet portrait orientation.", managerNotes: "", status: "Needs to Be Fixed", devNotes: "" },
+                { id: "FRZ-08", page: "List of Products", screenshot: "", problem: "Hover effect on product cards missing — no scale or shadow transition on desktop.", managerNotes: "Add subtle scale(1.02) and box-shadow on hover.", status: "Needs to Be Fixed", devNotes: "" },
+                { id: "FRZ-09", page: "Product Page", screenshot: "", problem: "Product image gallery thumbnails not aligned. Inconsistent spacing between items.", managerNotes: "", status: "Needs to Be Fixed", devNotes: "" },
+                { id: "FRZ-10", page: "Product Page", screenshot: "", problem: "Add to Cart button doesn't have a loading state. Users click multiple times causing duplicate cart entries.", managerNotes: "Critical UX issue.", status: "Needs to Be Fixed", devNotes: "Need to add disabled state + spinner." },
+                { id: "FRZ-11", page: "Product Page", screenshot: "", problem: "Product description section uses inconsistent font sizes between desktop and mobile.", managerNotes: "", status: "Needs to Be Fixed", devNotes: "" },
+                { id: "FRZ-12", page: "Shipping and Payment", screenshot: "", problem: "Shipping rates table doesn't render correctly. Missing border-collapse and cells overlap.", managerNotes: "", status: "Needs to Be Fixed", devNotes: "" },
+                { id: "FRZ-13", page: "Shipping and Payment", screenshot: "", problem: "Payment icons (Visa, Mastercard, etc.) have inconsistent sizing. Some are pixelated.", managerNotes: "Replace with SVG versions.", status: "Needs to Be Fixed", devNotes: "" },
+                { id: "FRZ-14", page: "Contact Us", screenshot: "", problem: "Contact form submit button is not full width on mobile. Breaks the visual flow.", managerNotes: "", status: "Needs to Be Fixed", devNotes: "" },
+                { id: "FRZ-15", page: "FAQs", screenshot: "", problem: "Accordion expand/collapse animation is janky. Height transition not smooth.", managerNotes: "Use max-height transition or grid row technique.", status: "Needs to Be Fixed", devNotes: "" },
+                { id: "FRZ-16", page: "Blogs", screenshot: "", problem: "Blog post cards don't have consistent image aspect ratios. Some images stretch, others crop poorly.", managerNotes: "", status: "Needs to Be Fixed", devNotes: "" },
+                { id: "FRZ-17", page: "Blogs", screenshot: "", problem: "Read More link lacks hover underline effect per Figma specs.", managerNotes: "", status: "Needs to Be Fixed", devNotes: "" },
+                { id: "FRZ-18", page: "Wholesale B2B", screenshot: "", problem: "B2B inquiry form fields don't have proper validation error styling.", managerNotes: "Red border + inline error message pattern.", status: "Needs to Be Fixed", devNotes: "" },
+                { id: "FRZ-19", page: "Learning Hub", screenshot: "", problem: "Video embed container does not maintain 16:9 aspect ratio on resize.", managerNotes: "", status: "Needs to Be Fixed", devNotes: "" },
+                { id: "FRZ-20", page: "Thank You", screenshot: "", problem: "Order confirmation page lacks clear visual hierarchy. Order number should be more prominent.", managerNotes: "Increase font size and add bg highlight box.", status: "Needs to Be Fixed", devNotes: "" }
+            ],
+            contentQA: [
+                { id: "CQA-01", pageName: "Homepage", pageUrl: "https://freezo-1652.myshopify.com/", issue: "Hero headline has a typo: 'Premimum' should be 'Premium'.", status: "Needs to Be Fixed", qaComments: "Visible on first load.", contentComments: "", designerComments: "", devComments: "" },
+                { id: "CQA-02", pageName: "Product Page", pageUrl: "https://freezo-1652.myshopify.com/products/", issue: "Product meta description is using default Shopify placeholder text.", status: "Needs to Be Fixed", qaComments: "", contentComments: "Need copywriter to write unique descriptions.", designerComments: "", devComments: "" },
+                { id: "CQA-03", pageName: "Shipping and Payment", pageUrl: "https://freezo-1652.myshopify.com/pages/shipping", issue: "Shipping policy references old processing times (7-10 days). Should be 3-5 days.", status: "Needs to Be Fixed", qaComments: "Confirmed with ops team.", contentComments: "", designerComments: "", devComments: "" }
+            ]
+        };
+
+        // ============================================================
+        // TOP NAVIGATION — Sher Agency floating pill
+        // ============================================================
+        const TopNav = ({ targetUrl, onReset }) => (
+            <nav className="top-nav" role="navigation" aria-label="Main navigation">
+                <div className="nav-brand" style={{cursor: 'pointer'}} onClick={onReset} role="button" tabIndex={0} aria-label="Return to home" onKeyDown={(e) => e.key === 'Enter' && onReset()}>
+                    <Icon name="zap" className="nav-brand-icon" size={18} />
+                    <span>QA Superpower</span>
+                </div>
+                <div className="nav-actions">
+                    <div className="nav-url-badge" aria-label={`Auditing ${targetUrl}`}>
+                        <Icon name="globe" size={12} />
+                        <span>{targetUrl}</span>
+                    </div>
+                    <button className="nav-btn" onClick={onReset} aria-label="Go back to home">
+                        <Icon name="arrow-left" size={14} />
+                    </button>
+                </div>
+            </nav>
+        );
+
+        // ============================================================
+        // SUMMARY TAB — Bento cards
+        // ============================================================
+        const SummaryTab = ({ data }) => {
+            const totalBugs = data.reduce((s, d) => s + d.bugsToFix, 0);
+            return (
+                <div>
+                    <div className="section-header">
+                        <div>
+                            <div className="section-eyebrow">Overview</div>
+                            <div className="section-title">Pages & <strong>Bug Count</strong></div>
+                        </div>
+                        <div className="section-count-pill">
+                            <span>{data.length}</span> pages · <span>{totalBugs}</span> open issues
+                        </div>
+                    </div>
+                    <div className="summary-grid" role="list" aria-label="Pages summary">
+                        {data.map((item, i) => {
+                            const fixPercent = item.startingBugs > 0
+                                ? ((item.startingBugs - item.bugsToFix) / item.startingBugs) * 100 : 100;
+                            const barColor = fixPercent > 70 ? 'var(--status-fixed)' : fixPercent > 30 ? 'var(--status-minor)' : 'var(--status-critical)';
+                            return (
+                                <div className={`summary-card float-in stagger-${(i % 8) + 1}`} key={i} role="listitem">
+                                    <div className="summary-card-header">
+                                        <span className="summary-page-name">{item.page}</span>
+                                        <span className="summary-bug-count" aria-label={`${item.bugsToFix} bugs to fix`}>{item.bugsToFix}</span>
+                                    </div>
+                                    <div className="summary-bar" role="progressbar" aria-valuenow={Math.round(fixPercent)} aria-valuemin={0} aria-valuemax={100}>
+                                        <div className="summary-bar-fill" style={{ width: `${fixPercent}%`, background: barColor }}></div>
+                                    </div>
+                                    <div className="summary-meta">
+                                        <span>{item.startingBugs} found</span>
+                                        <span>{item.fixesToReview} in review</span>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            );
+        };
+
+        // ============================================================
+        // STATUS TAB
+        // ============================================================
+        const StatusTab = ({ data }) => (
+            <div>
+                <div className="section-header">
+                    <div>
+                        <div className="section-eyebrow">Severity Breakdown</div>
+                        <div className="section-title">Issue <strong>Status</strong></div>
+                    </div>
+                </div>
+                <div className="stats-row" role="list" aria-label="Issue severity breakdown">
+                    <div className="stat-card float-in stagger-1" role="listitem">
+                        <span className="stat-value">{data.total}</span>
+                        <span className="stat-label">Total Issues</span>
+                    </div>
+                    <div className="stat-card float-in stagger-2" role="listitem">
+                        <span className="stat-value critical">{data.critical}</span>
+                        <span className="stat-label">Critical</span>
+                    </div>
+                    <div className="stat-card float-in stagger-3" role="listitem">
+                        <span className="stat-value major">{data.major}</span>
+                        <span className="stat-label">Major</span>
+                    </div>
+                    <div className="stat-card float-in stagger-4" role="listitem">
+                        <span className="stat-value minor">{data.minor}</span>
+                        <span className="stat-label">Minor</span>
+                    </div>
+                </div>
+            </div>
+        );
+
+        // ============================================================
+        // INSTRUCTIONS TAB
+        // ============================================================
+        const InstructionsTab = () => (
+            <div>
+                <div className="section-header">
+                    <div>
+                        <div className="section-eyebrow">Getting Started</div>
+                        <div className="section-title">QA <strong>Instructions</strong></div>
+                    </div>
+                </div>
+
+                <div className="summary-grid" role="list">
+                    <div className="summary-card float-in stagger-1">
+                        <div className="summary-card-header">
+                            <span className="summary-page-name">Step 1</span>
+                        </div>
+                        <p style={{color: 'var(--text-secondary)', lineHeight: '1.6'}}>When the Initial Development is submitted, duplicate the template tab for each page.</p>
+                    </div>
+                    <div className="summary-card float-in stagger-2">
+                        <div className="summary-card-header">
+                            <span className="summary-page-name">Step 2</span>
+                        </div>
+                        <p style={{color: 'var(--text-secondary)', lineHeight: '1.6'}}>Run through the tests on the page and list all identified bugs clearly.</p>
+                    </div>
+                    <div className="summary-card float-in stagger-3">
+                        <div className="summary-card-header">
+                            <span className="summary-page-name">Step 3</span>
+                        </div>
+                        <p style={{color: 'var(--text-secondary)', lineHeight: '1.6'}}>Review the findings and provide an overall score based on the number of bugs found.</p>
+                    </div>
+                </div>
+            </div>
+        );
+
+        // ============================================================
+        // DESIGNER QA TAB — Uses exact Excel columns
+        // ============================================================
+        const getStatusClass = (status) => {
+            const s = (status || '').toLowerCase();
+            if (s.includes('fix') || s.includes('need') && !s.includes('assist')) return 'status-needs-fix';
+            if (s.includes('progress'))                       return 'status-in-progress';
+            if (s.includes('review') || s.includes('ready')) return 'status-review';
+            if (s.includes('approv') || s.includes('done') || s.includes('resolved')) return 'status-approved';
+            if (s.includes('dismiss'))                        return 'status-dismissed';
+            if (s.includes('assist'))                        return 'status-assistance';
+            return 'status-needs-fix';
+        };
+
+        const STATUS_OPTIONS = [
+            { value: 'Needs to Be Fixed',  cls: 'status-needs-fix'   },
+            { value: 'Ready for Review',   cls: 'status-review'      },
+            { value: 'QA Approved',        cls: 'status-approved'    },
+            { value: 'Dismissed',          cls: 'status-dismissed'   },
+            { value: 'Need Assistance',    cls: 'status-assistance'  },
+        ];
+
+        const InteractiveStatus = ({ initialStatus }) => {
+            const matchedOption = STATUS_OPTIONS.find(o => o.cls === getStatusClass(initialStatus)) || STATUS_OPTIONS[0];
+            const [status, setStatus] = useState(matchedOption);
+            const [isOpen, setIsOpen] = useState(false);
+            const menuRef = React.useRef(null);
+
+            // Close on click outside
+            React.useEffect(() => {
+                const handleClickOutside = (event) => {
+                    if (menuRef.current && !menuRef.current.contains(event.target)) {
+                        setIsOpen(false);
+                    }
+                };
+                document.addEventListener("mousedown", handleClickOutside);
+                return () => document.removeEventListener("mousedown", handleClickOutside);
+            }, []);
+
+            return (
+                <div className="custom-dropdown-container" ref={menuRef}>
+                    <button 
+                        className={`status-badge-wrapper ${status.cls}`} 
+                        onClick={() => setIsOpen(!isOpen)}
+                        aria-expanded={isOpen}
+                    >
+                        {status.value}
+                    </button>
+                    
+                    {isOpen && (
+                        <ul className="custom-dropdown-menu float-in">
+                            {STATUS_OPTIONS.map(opt => (
+                                <li 
+                                    key={opt.value} 
+                                    className={`custom-dropdown-item ${opt.value === status.value ? 'active' : ''}`}
+                                    onClick={() => { setStatus(opt); setIsOpen(false); }}
+                                >
+                                    <span className={`status-dot ${opt.cls}`}></span>
+                                    {opt.value}
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
+            );
+        };
+
+        const InteractiveInput = ({ initialValue, placeholder }) => {
+            const [val, setVal] = useState(initialValue || '');
+            const textareaRef = React.useRef(null);
+
+            // Auto-resize textarea height
+            React.useEffect(() => {
+                if (textareaRef.current) {
+                    textareaRef.current.style.height = 'auto';
+                    textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
+                }
+            }, [val]);
+
+            return (
+                <textarea 
+                    ref={textareaRef}
+                    className="table-input" 
+                    value={val} 
+                    onChange={e => setVal(e.target.value)} 
+                    placeholder={placeholder}
+                    rows={1}
+                />
+            );
+        };
+
+        const DesignerQATab = ({ data }) => {
+            const pages = [...new Set(data.map(d => d.page))];
+            const [filterPage, setFilterPage] = useState('all');
+            const filtered = filterPage === 'all' ? data : data.filter(d => d.page === filterPage);
+
+            return (
+                <div>
+                    <div className="section-header">
+                        <div>
+                            <div className="section-eyebrow">Design Review</div>
+                            <div className="section-title">Designer <strong>QA Issues</strong></div>
+                        </div>
+                        <div className="section-count-pill"><span>{filtered.length}</span> issues</div>
+                    </div>
+
+                    {/* Page filter chips */}
+                    <div className="filter-chips" role="tablist" aria-label="Filter by page">
+                        <button
+                            className={`filter-chip ${filterPage === 'all' ? 'active' : ''}`}
+                            onClick={() => setFilterPage('all')}
+                            role="tab"
+                            aria-selected={filterPage === 'all'}
+                        >All Pages</button>
+                        {pages.map(p => (
+                            <button
+                                key={p}
+                                className={`filter-chip ${filterPage === p ? 'active' : ''}`}
+                                onClick={() => setFilterPage(p)}
+                                role="tab"
+                                aria-selected={filterPage === p}
+                            >{p}</button>
+                        ))}
+                    </div>
+
+                    <div className="table-container float-in">
+                        <div className="table-header">
+                            <span className="table-title">All Defects</span>
+                            <span className="table-count">{filtered.length}</span>
+                        </div>
+                        <div className="table-scroll">
+                            <table className="defects-table" role="table" aria-label="Designer QA defects">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" className="col-id">Issue #</th>
+                                        <th scope="col" className="col-page">Section</th>
+                                        <th scope="col" className="col-desc">Description</th>
+                                        <th scope="col" className="col-thumb">Screenshot</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col" className="col-comments">Designer Comments</th>
+                                        <th scope="col" className="col-comments">Dev Comments</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {filtered.map((item) => (
+                                        <tr key={item.id}>
+                                            <td className="col-id">{item.id}</td>
+                                            <td className="col-page">{item.page}</td>
+                                            <td className="col-desc">{item.problem}</td>
+                                            <td className="col-thumb">
+                                                <div className="screenshot-thumb-container">
+                                                    <Icon name="image" size={16} color="rgba(255,255,255,0.2)" />
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <InteractiveStatus initialStatus={item.status} />
+                                            </td>
+                                            <td className="col-comments"><InteractiveInput initialValue={item.managerNotes} placeholder="Add designer comments..." /></td>
+                                            <td className="col-comments"><InteractiveInput initialValue={item.devNotes} placeholder="Add dev comments..." /></td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // ============================================================
+        // CONTENT QA TAB — Exact Excel columns
+        // ============================================================
+        const ContentQATab = ({ data }) => (
+            <div>
+                <div className="section-header">
+                    <div>
+                        <div className="section-eyebrow">Copy & Content</div>
+                        <div className="section-title">Content <strong>QA Issues</strong></div>
+                    </div>
+                    <div className="section-count-pill"><span>{data.length}</span> issues</div>
+                </div>
+                <div className="table-container float-in">
+                    <div className="table-header">
+                        <span className="table-title">All Content Issues</span>
+                        <span className="table-count">{data.length}</span>
+                    </div>
+                    <div className="table-scroll">
+                    <table className="defects-table" role="table" aria-label="Content QA issues">
+                        <thead>
+                            <tr>
+                                <th scope="col" className="col-id">Issue #</th>
+                                <th scope="col" className="col-page">Section</th>
+                                <th scope="col" className="col-desc">Description</th>
+                                <th scope="col" className="col-thumb">Screenshot</th>
+                                <th scope="col">Status</th>
+                                <th scope="col" className="col-comments">QA Comments</th>
+                                <th scope="col" className="col-comments">Content Comments</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {data.map((item) => (
+                                <tr key={item.id}>
+                                    <td className="col-id">{item.id}</td>
+                                    <td className="col-page">{item.pageName}</td>
+                                    <td className="col-desc">{item.issue}</td>
+                                    <td className="col-thumb">
+                                        <div className="screenshot-thumb-container">
+                                            <Icon name="image" size={16} color="rgba(255,255,255,0.2)" />
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <InteractiveStatus initialStatus={item.status} />
+                                    </td>
+                                    <td className="col-comments"><InteractiveInput initialValue={item.qaComments} placeholder="Add QA comment..." /></td>
+                                    <td className="col-comments"><InteractiveInput initialValue={item.contentComments} placeholder="Add content comment..." /></td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+            </div>
+        );
+
+        // ============================================================
+        // DASHBOARD — Tab system matching Excel sheets
+        // ============================================================
+        const TABS = [
+            { key: 'instructions', label: 'Instructions', icon: 'file-check' },
+            { key: 'summary', label: 'Summary', icon: 'layout-dashboard' },
+            { key: 'status', label: 'Status', icon: 'bar-chart-3' },
+            { key: 'designerQA', label: 'Designer QA', icon: 'pen-tool' },
+            { key: 'contentQA', label: 'Content QA', icon: 'file-text' }
+        ];
+
+        const Dashboard = ({ targetUrl, testData }) => {
+            const [activeTab, setActiveTab] = useState('instructions');
+            const tabCounts = {
+                instructions: 3,
+                summary: testData.summary.length,
+                status: testData.status.total,
+                designerQA: testData.designerQA.length,
+                contentQA: testData.contentQA.length
+            };
+
+            return (
+                <main id="main-content" className="dashboard-container">
+                    <div className="tabs-container" role="tablist" aria-label="Dashboard sections">
+                        {TABS.map(tab => (
+                            <button
+                                key={tab.key}
+                                className={`tab-btn ${activeTab === tab.key ? 'active' : ''}`}
+                                onClick={() => setActiveTab(tab.key)}
+                                role="tab"
+                                aria-selected={activeTab === tab.key}
+                                aria-controls={`panel-${tab.key}`}
+                            >
+                                <Icon name={tab.icon} size={14} />
+                                <span style={{ marginLeft: '0.4rem' }}>{tab.label}</span>
+                                <span className="tab-count" aria-label={`${tabCounts[tab.key]} items`}>{tabCounts[tab.key]}</span>
+                            </button>
+                        ))}
+                    </div>
+
+                    <div role="tabpanel" id={`panel-${activeTab}`}>
+                        {activeTab === 'instructions' && <InstructionsTab />}
+                        {activeTab === 'summary' && <SummaryTab data={testData.summary} />}
+                        {activeTab === 'status' && <StatusTab data={testData.status} />}
+                        {activeTab === 'designerQA' && <DesignerQATab data={testData.designerQA} />}
+                        {activeTab === 'contentQA' && <ContentQATab data={testData.contentQA} />}
+                    </div>
+                </main>
+            );
+        };
+
+        // ============================================================
+        // HERO INPUT
+        // ============================================================
+        const LoadingTracker = ({ errorMsg, onRetry }) => {
+            const steps = [
+                "Initializing AI Agent & Context",
+                "Analyzing website structure and layout",
+                "Evaluating design consistency (UI/UX)",
+                "Checking content and copywriting quirks",
+                "Compiling actionable QA defect log"
+            ];
+            
+            const [currentStep, setCurrentStep] = useState(0);
+
+            useEffect(() => {
+                if (errorMsg) return;
+                const interval = setInterval(() => {
+                    setCurrentStep(prev => {
+                        if (prev < steps.length - 1) return prev + 1;
+                        return prev; 
+                    });
+                }, 12000); 
+                return () => clearInterval(interval);
+            }, [errorMsg, steps.length]);
+
+            return (
+                <div className="loading-overlay float-in">
+                    <div className="loading-header">
+                        <div>
+                            <h2 className="loading-title">AI is <strong>working</strong></h2>
+                            <div className="loading-estimate">
+                                <Icon name="clock" size={14} />
+                                Estimated time: ~1-2 minutes
+                            </div>
+                        </div>
+                        <div style={{ opacity: 0.5, color: 'var(--accent-blue)' }}>
+                            <Icon name="cpu" size={24} />
+                        </div>
+                    </div>
+
+                    <div className="step-list">
+                        {steps.map((step, index) => {
+                            let status = 'pending';
+                            if (errorMsg && index === currentStep) status = 'error';
+                            else if (index < currentStep) status = 'completed';
+                            else if (index === currentStep && !errorMsg) status = 'active';
+                            else if (index === currentStep && currentStep === steps.length - 1 && !errorMsg) status = 'active';
+
+                            return (
+                                <div key={index} className={`step-item ${status}`}>
+                                    <div className="step-icon-box">
+                                        {status === 'completed' && <Icon name="check" size={14} />}
+                                        {status === 'active' && <Icon name="loader-2" className="spinner" size={14} />}
+                                        {status === 'error' && <Icon name="alert-triangle" size={14} />}
+                                        {status === 'pending' && <span style={{fontSize: '10px'}}>{index + 1}</span>}
+                                    </div>
+                                    <div className="step-text-container">
+                                        <span className="step-text" style={status === 'error' ? {color: 'var(--status-critical)'} : {}}>
+                                            {step}
+                                        </span>
+                                        {status === 'error' && (
+                                            <div className="step-error-msg">
+                                                Failed: {errorMsg}
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+
+                    {errorMsg && (
+                        <button className="btn-retry float-in" onClick={onRetry}>
+                            <Icon name="rotate-ccw" size={16} /> Try Again
+                        </button>
+                    )}
+                </div>
+            );
+        };
+
+        const HeroInput = ({ onStart }) => {
+            const [url, setUrl] = useState('');
+            const [isDragging, setIsDragging] = useState(false);
+            
+            // appState: 'idle' | 'loading' | 'error'
+            const [appState, setAppState] = useState('idle');
+            const [errorMsg, setErrorMsg] = useState('');
+
+            const handleFile = (file) => {
+                if (!file.name.endsWith('.csv')) {
+                    setErrorMsg('Please upload a CSV file.');
+                    setAppState('error');
+                    return;
+                }
+                setAppState('loading');
+                setErrorMsg('');
+                Papa.parse(file, {
+                    header: true,
+                    skipEmptyLines: true,
+                    complete: function(results) {
+                        const mappedData = {
+                            summary: [],
+                            status: { minor: 0, major: 0, critical: 0, total: results.data.length },
+                            designerQA: results.data.map((row, index) => ({
+                                id: row['Issue #'] || row['ID'] || `QA-${index + 1}`,
+                                page: row['Page'] || row['Section'] || 'General',
+                                screenshot: row['Screenshot'] || '',
+                                problem: row['Describe the problem'] || row['Description'] || row['Issue'] || '',
+                                managerNotes: row['Manager notes'] || row['Designer Comments'] || '',
+                                status: row['Status'] || 'Needs to Be Fixed',
+                                devNotes: row['Developer notes'] || row['Dev Comments'] || ''
+                            })),
+                            contentQA: []
+                        };
+                        onStart(file.name, mappedData);
+                    },
+                    error: () => {
+                        setErrorMsg('Error parsing CSV file.');
+                        setAppState('error');
+                    }
+                });
+            };
+
+            const handleSubmit = async (e) => {
+                e.preventDefault();
+                const trimmed = url.trim().toLowerCase();
+                if (trimmed === 'test') {
+                    onStart('freezo-1652.myshopify.com (Test Mode)', FREEZO_TEST_DATA);
+                    return;
+                }
+                if (url.trim()) {
+                    setAppState('loading');
+                    setErrorMsg('');
+                    try {
+                        const response = await fetch('/api/audit', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ url: url.trim() })
+                        });
+                        
+                        if (!response.ok) {
+                            const errData = await response.json().catch(() => ({}));
+                            throw new Error(errData.error || `API error: ${response.status}`);
+                        }
+                        
+                        const data = await response.json();
+                        onStart(url.trim(), data);
+                    } catch (err) {
+                        setErrorMsg(err.message);
+                        setAppState('error');
+                    }
+                }
+            };
+
+            if (appState !== 'idle') {
+                return (
+                    <main id="main-content" className="hero-container">
+                        <LoadingTracker 
+                            errorMsg={appState === 'error' ? errorMsg : ''} 
+                            onRetry={() => { setAppState('idle'); setErrorMsg(''); }} 
+                        />
+                    </main>
+                );
+            }
+
+            return (
+                <main id="main-content" className="hero-container">
+                    <div className="hero-content">
+                        <div className="hero-eyebrow float-in stagger-1">Automated Quality Assurance</div>
+
+                        <h1 className="hero-title float-in stagger-2">
+                            QA <span className="highlight">Superpower</span>
+                        </h1>
+                        
+                        <p className="hero-subtitle float-in stagger-3">
+                            Enter a URL to audit any website, or upload your QA matrix 
+                            for instant, comprehensive quality insights.
+                        </p>
+
+                        <form onSubmit={handleSubmit} className="float-in stagger-4">
+                            <div className="url-input-container">
+                                <label htmlFor="url-input" className="skip-link">Website URL or test command</label>
+                                <input
+                                    id="url-input"
+                                    type="text"
+                                    className="url-input"
+                                    placeholder='Enter website URL or type "test" ...'
+                                    value={url}
+                                    onChange={(e) => setUrl(e.target.value)}
+                                    aria-label="Enter website URL or type test"
+                                />
+                                <button type="submit" className="url-submit-btn" aria-label="Start audit">
+                                    Audit <Icon name="arrow-up-right" size={15} />
+                                </button>
+                            </div>
+                        </form>
+
+                        <div className="or-divider float-in stagger-5">
+                            <div className="or-divider-line" aria-hidden="true"></div>
+                            <span className="or-divider-text">or upload</span>
+                            <div className="or-divider-line" aria-hidden="true"></div>
+                        </div>
+
+                        <input 
+                            type="file" 
+                            id="csv-upload" 
+                            accept=".csv" 
+                            style={{display: 'none'}} 
+                            onChange={(e) => { if (e.target.files?.[0]) handleFile(e.target.files[0]); }}
+                            aria-label="Upload CSV file"
+                        />
+                        <label
+                            htmlFor="csv-upload"
+                            className={`upload-card float-in stagger-6 ${isDragging ? 'dragging' : ''}`}
+                            onDrop={(e) => { e.preventDefault(); setIsDragging(false); if (e.dataTransfer.files?.[0]) handleFile(e.dataTransfer.files[0]); }}
+                            onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+                            onDragLeave={(e) => { e.preventDefault(); setIsDragging(false); }}
+                            role="button"
+                            tabIndex={0}
+                        >
+                            <div className="upload-icon-wrapper" aria-hidden="true">
+                                <Icon name="upload-cloud" size={22} />
+                            </div>
+                            <div className="upload-title">
+                                {isDragging ? 'Drop your file here' : 'Drag & drop your QA matrix'}
+                            </div>
+                            <div className="upload-subtitle">or click to browse files</div>
+                            <div className="upload-formats">
+                                <span className="format-tag">.csv</span>
+                            </div>
+                        </label>
+
+                        <div className="hero-footer float-in stagger-7" aria-hidden="true">
+                            <Icon name="check" />
+                            <span>Zero Setup · Immediate Insights</span>
+                        </div>
+                    </div>
+                </main>
+            );
+        };
+
+        // ============================================================
+        // APP ROOT
+        // ============================================================
+        const App = () => {
+            const [activeContext, setActiveContext] = useState(null);
+
+            useEffect(() => { lucide.createIcons(); });
+
+            return (
+                <div className="app-layout">
+                    {activeContext && <TopNav targetUrl={activeContext.url} onReset={() => setActiveContext(null)} />}
+                    {!activeContext ? (
+                        <HeroInput onStart={(url, data) => setActiveContext({ url, data })} />
+                    ) : (
+                        <Dashboard targetUrl={activeContext.url} testData={activeContext.data} />
+                    )}
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
